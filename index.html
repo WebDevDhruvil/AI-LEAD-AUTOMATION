@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#0b0d0f">
+<title>AI Lead Ops — Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">DEMO MODE <span>Frontend prototype • No live integrations connected</span><button id="resetDemo">Reset Demo</button></div>
+
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><span class="brand-mark">AI</span><div><b>AI LEAD OPS</b><small>Lead Operations System</small></div></div>
+  <nav>
+    <a class="nav active" href="#overview">Overview</a><a class="nav" href="#leads">Leads</a>
+    <a class="nav" href="#analyzer">AI Qualification</a><a class="nav" href="#followups">Follow-ups</a>
+    <a class="nav" href="#appointments">Appointments</a><a class="nav" href="#automations">Automations</a>
+    <a class="nav" href="#analytics">Analytics</a><a class="nav" href="#integrations">Integrations</a>
+    <a class="nav" href="#settings">Settings</a>
+  </nav>
+  <div class="sidebar-foot"><div class="online">● SYSTEM ONLINE</div><div class="profile"><span>DS</span><div><b>Demo Admin</b><small>Administrator</small></div></div></div>
+</aside>
+
+<main class="main">
+<header class="topbar"><button class="menu" id="menu">☰</button><div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search leads, workflows..."></div><div class="top-actions"><span class="status">● Demo system</span><button>⌁</button><button>♙</button></div></header>
+
+<section id="overview" class="section hero"><div><p class="eyebrow">AI LEAD OPERATIONS</p><h1>Turn incoming leads into <em>action.</em></h1><p>Intelligent lead qualification and follow-up workflow.</p></div><span class="pill">DEMO ENVIRONMENT</span></section>
+
+<section class="stats">
+<div class="stat"><small>TOTAL LEADS</small><strong id="totalLeads">0</strong><span>All captured demo leads</span></div>
+<div class="stat"><small>HOT LEADS</small><strong id="hotLeads">0</strong><span>High-priority opportunities</span></div>
+<div class="stat"><small>QUALIFIED</small><strong id="qualified">0</strong><span>AI-qualified leads</span></div>
+<div class="stat"><small>APPOINTMENTS</small><strong id="appointmentCount">0</strong><span>Demo bookings</span></div>
+<div class="stat"><small>PENDING FOLLOW-UPS</small><strong id="pending">0</strong><span>Sequences requiring action</span></div>
+</section>
+
+<section class="grid two">
+<div class="card"><div class="card-head"><div><p class="eyebrow">PIPELINE</p><h2>Lead journey</h2></div></div><div class="pipeline" id="pipeline"></div></div>
+<div class="card insight"><p class="eyebrow">AI RECOMMENDATION</p><h2>Prioritize high-intent leads.</h2><p>Demo intelligence identifies urgency, budget fit and requirement clarity to recommend the next human action.</p><div class="recommend"><b>Priority: HIGH</b><span>Reason: strong intent + near-term timeline</span></div><button class="primary" id="responseBtn">Generate Response →</button></div>
+</section>
+
+<section id="analyzer" class="card analyzer"><div class="card-head"><div><p class="eyebrow">DEMO AI ANALYSIS</p><h2>AI Lead Analyzer</h2><p>Simulated deterministic analysis. No AI API is called.</p></div></div>
+<form id="leadForm" class="form-grid">
+<label>Name<input name="name" required placeholder="Alex Morgan"></label><label>Email<input name="email" type="email" required placeholder="alex@company.com"></label>
+<label>Business Type<select name="business"><option>Real Estate</option><option>Hotel</option><option>Gym</option><option>Agency</option><option>Home Services</option><option>SaaS</option><option>Consulting</option></select></label>
+<label>Budget<input name="budget" type="number" min="0" placeholder="25000"></label><label>Location<input name="location" placeholder="Miami, FL"></label>
+<label>Timeline<select name="timeline"><option>Within 7 days</option><option>Within 30 days</option><option>1–3 months</option><option>3+ months</option></select></label>
+<label class="full">Requirement<textarea name="requirement" required placeholder="Describe the project or service needed"></textarea></label>
+<label class="full">Additional Message<textarea name="message" placeholder="Anything else..."></textarea></label>
+<button class="primary full" type="submit">Analyze Lead →</button>
+</form>
+<div id="analysisResult" class="analysis hidden"></div></section>
+
+<section id="leads" class="card"><div class="card-head"><div><p class="eyebrow">LEAD DATABASE</p><h2>Lead Pipeline</h2></div><div class="toolbar"><input id="leadSearch" placeholder="Search leads..."><select id="leadFilter"><option>All</option><option>HOT</option><option>WARM</option><option>COLD</option><option>CONTACTED</option><option>BOOKED</option></select></div></div>
+<div class="table-wrap"><table><thead><tr><th>Lead</th><th>Business</th><th>Intent</th><th>Budget</th><th>Score</th><th>Status</th><th>Last Activity</th><th>Next Action</th></tr></thead><tbody id="leadTable"></tbody></table></div></section>
+
+<section class="grid two">
+<section id="followups" class="card"><div class="card-head"><div><p class="eyebrow">FOLLOW-UP AUTOMATION</p><h2>Sequences</h2></div></div><div id="followupList"></div></section>
+<section id="appointments" class="card"><div class="card-head"><div><p class="eyebrow">DEMO CALENDAR</p><h2>Appointments</h2></div><button class="secondary" id="bookBtn">+ Book Demo</button></div><div id="appointmentsList"></div></section>
+</section>
+
+<section id="automations" class="card"><div class="card-head"><div><p class="eyebrow">DEMO WORKFLOW</p><h2>Automation Engine</h2></div></div><div class="workflow" id="workflow"></div></section>
+
+<section id="analytics" class="card"><div class="card-head"><div><p class="eyebrow">DEMO DATA</p><h2>Performance Analytics</h2></div></div><div class="metrics" id="metrics"></div><div class="chart"><div class="bars" id="bars"></div></div></section>
+
+<section id="integrations" class="card"><div class="card-head"><div><p class="eyebrow">INTEGRATIONS</p><h2>Ready to connect</h2></div></div><div class="integration-grid" id="integrationsGrid"></div></section>
+
+<section id="settings" class="card"><div class="card-head"><div><p class="eyebrow">CONFIGURATION</p><h2>Demo Settings</h2></div></div><div class="settings"><label>Business Name<input id="businessName" value="Demo Company"></label><label>Hot Lead Threshold<input id="hotThreshold" type="number" min="1" max="100" value="80"></label><label>Warm Lead Threshold<input id="warmThreshold" type="number" min="1" max="99" value="50"></label><label>AI Response Tone<select><option>Professional</option><option>Concise</option><option>Friendly</option></select></label></div></section>
+
+<section class="system card"><div><p class="eyebrow">SYSTEM STATUS</p><h2>Prototype architecture</h2></div><div class="system-grid"><span>AI ENGINE <b>DEMO MODE</b></span><span>AUTOMATION <b>DEMO MODE</b></span><span>DATABASE <b>LOCAL DEMO DATA</b></span><span>CRM <b>NOT CONNECTED</b></span><span>EMAIL <b>NOT CONNECTED</b></span><span>CALENDAR <b>NOT CONNECTED</b></span></div><p class="architecture">Frontend → Webhook → n8n → AI API → Supabase → CRM → Email / WhatsApp → Calendar</p></section>
+<footer>AI LEAD OPS • Frontend demonstration • <span>DEMO MODE</span></footer>
+</main></div>
+
+<div id="modal" class="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body></html>
